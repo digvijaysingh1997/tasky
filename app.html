@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasky 🎈 — my tasks</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="app-top">
+      <a href="index.html" class="brand-mini"><span class="a">Task</span><span class="b">y</span> 🐣</a>
+      <div class="spacer"></div>
+      <div class="who"><span class="av" id="whoAv">🐣</span> Hi, <strong id="whoName">Friend</strong>!</div>
+      <a href="index.html" class="btn small purple">Home</a>
+    </div>
+
+    <div class="addbox">
+      <input id="newTask" type="text" placeholder="What do you want to do? ✏️" autocomplete="off" maxlength="120">
+      <button class="btn green" id="addBtn">Add ➕</button>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <p class="footer-note">Tip: tap ▶ to move a task along, or ask Buddy to add things for you! 🐣</p>
+  </div>
+
+  <!-- AI chat buddy -->
+  <button class="buddy-fab" id="buddyFab" title="Chat with Buddy">🐣</button>
+  <div class="buddy-panel" id="buddyPanel">
+    <div class="buddy-head">🐣 Buddy <span style="font-size:13px;font-weight:600;opacity:.7;">· your helper</span><button class="x" id="buddyClose">×</button></div>
+    <div class="buddy-log" id="buddyLog"></div>
+    <div class="buddy-input">
+      <input id="buddyInput" type="text" placeholder="say hi, or 'add buy milk'…" autocomplete="off">
+      <button id="buddySend">➤</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

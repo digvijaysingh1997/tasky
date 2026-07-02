@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Tasky 🎈</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card signup-card">
+      <div style="font-size:60px;">👋</div>
+      <h1 style="font-size:34px;color:var(--purple);">Hi there!</h1>
+      <p class="tag" style="font-size:18px;">What should your buddy call you?</p>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="e.g. Riya" maxlength="24" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label>Pick a buddy avatar</label>
+        <div class="avatar-pick" id="avatars">
+          <button data-a="🐣">🐣</button>
+          <button data-a="🦄">🦄</button>
+          <button data-a="🐼">🐼</button>
+          <button data-a="🐸">🐸</button>
+          <button data-a="🦊">🦊</button>
+          <button data-a="🐙">🐙</button>
+        </div>
+      </div>
+
+      <button class="btn green" id="go" style="width:100%;margin-top:8px;">Start having fun! 🚀</button>
+      <p class="tiny" style="margin-top:14px;">No password, no email, nothing scary — it's just a toy! 🧸<br>(Your stuff is saved only on this device.)</p>
+    </div>
+  </div>
+
+  <script>
+    // Deliberately no real auth — pick a name + emoji, save to localStorage, done.
+    var picked = '🐣';
+    var av = document.getElementById('avatars');
+    av.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        av.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel');
+        picked = b.dataset.a;
+      });
+    });
+    av.querySelector('button').classList.add('sel');
+
+    function start() {
+      var name = (document.getElementById('name').value || '').trim() || 'Friend';
+      localStorage.setItem('tasky_user', JSON.stringify({ name: name, avatar: picked }));
+      window.location.href = 'app.html';
+    }
+    document.getElementById('go').addEventListener('click', start);
+    document.getElementById('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });
+  </script>
+</body>
+</html>
